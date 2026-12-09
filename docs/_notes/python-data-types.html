@@ -3,7 +3,7 @@ layout: python-reference-post
 title: "Python: Data types — mutable vs immutable & how variables store values"
 date: 2026-04-21
 tags: [python, reference]
-permalink: /private/python-data-types/
+permalink: /notes/python-data-types/
 tabs:
   - id: elia10
     label: ELIA10
@@ -174,7 +174,7 @@ print(a, b)   # [1, 2, 3] [1, 2, 3]   — b sees it too</code></pre>
     <li><strong><code>is</code> vs <code>==</code>.</strong> Interning makes <code>256 is 256</code> <code>True</code> but <code>257 is 257</code> possibly <code>False</code> — never use <code>is</code> to compare values; reserve it for <code>None</code> / <code>True</code> / <code>False</code> and genuine identity checks.</li>
   </ul>
 
-  <p>The same reference-counting foundation is why concurrency needs care — see the <a href="{{ "/private/python-asyncio/" | relative_url }}">concurrency note</a> and the <a href="{{ "/private/python-gil/" | relative_url }}">GIL note</a>.</p>
+  <p>The same reference-counting foundation is why concurrency needs care — see the <a href="{{ "/notes/python-asyncio/" | relative_url }}">concurrency note</a> and the <a href="{{ "/notes/python-gil/" | relative_url }}">GIL note</a>.</p>
 
 </div>
 

@@ -2,7 +2,7 @@
 layout: page
 title: Tech Stack
 icon: fas fa-toolbox
-order: 6
+order: 7
 permalink: /tech-stack/
 ---
 

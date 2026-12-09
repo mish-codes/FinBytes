@@ -2,7 +2,7 @@
 layout: page
 title: Math / Finance
 icon: fas fa-chart-line
-order: 5
+order: 6
 permalink: /math-finance/
 ---
 

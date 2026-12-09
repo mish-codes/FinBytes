@@ -2,7 +2,7 @@
 layout: page
 title: GitHub
 icon: fab fa-github
-order: 9
+order: 10
 ---
 
 <script>window.location.href = "https://github.com/mish-codes";</script>

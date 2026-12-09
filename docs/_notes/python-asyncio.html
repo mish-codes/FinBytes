@@ -3,7 +3,7 @@ layout: python-reference-post
 title: "Python: Concurrency — asyncio, threading &amp; multiprocessing"
 date: 2026-04-21
 tags: [python, reference]
-permalink: /private/python-asyncio/
+permalink: /notes/python-asyncio/
 tabs:
   - id: concept
     label: Concept
@@ -81,7 +81,7 @@ sys.getrefcount(a)   # 2 again</code></pre>
     <li><strong>I/O-bound work → threads help.</strong> The GIL is <em>released</em> while a thread blocks on a socket, a file, or <code>time.sleep()</code>, so another thread runs during the wait. <code>asyncio</code> gets the same overlap on a single thread, cooperatively.</li>
   </ul>
 
-  <p><strong>One escape hatch:</strong> immutable objects — <code>int</code>, <code>str</code>, <code>tuple</code> and friends — can't be changed at all, so no thread can corrupt one mid-use; they're safe to share without a lock. That's the mutable-vs-immutable split from the <a href="{{ "/private/python-data-types/" | relative_url }}">data-types note</a>:</p>
+  <p><strong>One escape hatch:</strong> immutable objects — <code>int</code>, <code>str</code>, <code>tuple</code> and friends — can't be changed at all, so no thread can corrupt one mid-use; they're safe to share without a lock. That's the mutable-vs-immutable split from the <a href="{{ "/notes/python-data-types/" | relative_url }}">data-types note</a>:</p>
 
   <div class="dt-fig">
     <svg viewBox="0 0 680 300" role="img" aria-label="Immutable rebinds to a new object; mutable changes in place">
@@ -111,7 +111,7 @@ sys.getrefcount(a)   # 2 again</code></pre>
     <p class="dt-cap">Immutable objects can't change, so sharing them across threads is always safe; mutable objects are the ones that need a lock.</p>
   </div>
 
-  <p>So "multithreading in Python" gives you real OS threads and genuine concurrency for <em>waiting</em>, but not parallel execution of Python code. (Full detail in the <a href="{{ "/private/python-gil/" | relative_url }}">GIL note</a>; the experimental free-threaded 3.13+ build is starting to change this.)</p>
+  <p>So "multithreading in Python" gives you real OS threads and genuine concurrency for <em>waiting</em>, but not parallel execution of Python code. (Full detail in the <a href="{{ "/notes/python-gil/" | relative_url }}">GIL note</a>; the experimental free-threaded 3.13+ build is starting to change this.)</p>
 
   <hr>
 

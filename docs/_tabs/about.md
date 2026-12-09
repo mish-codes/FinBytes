@@ -2,21 +2,29 @@
 layout: page
 title: About
 icon: fas fa-info-circle
-order: 7
+order: 8
 permalink: /about/
 ---
 
-<p>Welcome to FinBytes, your go-to resource for learning Python through the lens of fintech and data science!</p>
+<p>I'm <strong>Manisha Shetty</strong>, a Python developer in London. I design and build business-critical trading and risk systems for fixed income and commodities, from straight-through processing to risk reporting.</p>
 
-<p>At FinBytes, I believe in the power of Python to transform industries, and I am here to guide you through your journey of mastering Python. Whether you're a beginner taking your first steps into coding or someone eager to apply Python to real-world financial challenges, FinBytes is here to make coding simple, accessible, and practical.</p>
+<p>FinBytes is where I write things up properly, mostly for my own understanding and partly so others can skip the hard way.</p>
 
-<p><strong>Who I Am</strong></p>
+<h3>What's here</h3>
 
-<p>I am a passionate Python enthusiast, fintech professional, and educator driven by one goal: to help you harness the power of Python to solve problems in the financial world and beyond. With extensive experience working with Python in the fintech space, I'm excited to share practical insights and examples that you can immediately apply.</p>
+<ul>
+  <li><a href="{{ '/notes/' | relative_url }}"><strong>Deep Dives</strong></a>: how Python really works under the hood, including the GIL and concurrency, reference counting and garbage collection, descriptors, the MRO and the import system. There are also quick refreshers on counterparty risk and XVA, regulation and infrastructure.</li>
+  <li><a href="{{ '/python/' | relative_url }}"><strong>Python</strong></a> and <a href="{{ '/design/' | relative_url }}"><strong>Design &amp; Reliability</strong></a>: practical references on testing, async, data handling and building systems that stay up.</li>
+  <li><a href="{{ '/math-finance/' | relative_url }}"><strong>Math / Finance</strong></a>: the finance behind the code, such as P&amp;L explain and attribution.</li>
+  <li><a href="{{ '/quant-lab/' | relative_url }}"><strong>Quant Lab</strong></a>: write-ups of the ideas behind the apps below.</li>
+</ul>
 
-<p><strong>Why FinBytes?</strong></p>
+<h3>QuantLabs</h3>
 
-<p>Whether you are looking to break into the fintech industry or simply want to enhance your programming skills, FinBytes is designed to provide you with the knowledge and confidence to succeed. Join me on this exciting journey and start coding for the future of finance today!</p>
+<p><a href="https://quantlabs.streamlit.app/">QuantLabs</a> is my collection of around 30 Streamlit apps covering risk, portfolio and market analytics, backed by around 500 automated tests that run in CI on every push. Its home page is my résumé. The first load can take around 30 seconds while the app wakes up.</p>
 
-<p>Oh! And if this blog is not your cup of tea, check out my storyblog at: <a href="https://wisebytesblog.wordpress.com/">https://wisebytesblog.wordpress.com/</a></p>
+<h3>How it's built</h3>
 
+<p>FinBytes is a Jekyll site (Chirpy theme) deployed to GitHub Pages by GitHub Actions on every push, and written with an AI-assisted workflow. The source for both projects is on <a href="https://github.com/mish-codes">GitHub</a>.</p>
+
+<p>Elsewhere: my story blog lives at <a href="https://wisebytesblog.wordpress.com/">wisebytesblog.wordpress.com</a>.</p>

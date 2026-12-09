@@ -2,7 +2,7 @@
 layout: page
 title: Design & Reliability
 icon: fas fa-shield-alt
-order: 3
+order: 4
 permalink: /design/
 ---
 

@@ -1,8 +1,12 @@
 ---
 layout: page
-title: Private Notes
+title: Deep Dives
+icon: fas fa-book-open
+order: 3
 permalink: /notes/
 ---
+
+<p>Longer notes on how things work under the hood: Python internals (the GIL, reference counting, descriptors, the import system) and quick refreshers on risk, regulation and infrastructure.</p>
 
 <style>
 .notes-section { margin: 1.8rem 0; }
@@ -24,8 +28,8 @@ permalink: /notes/
   <h2>Python Reference</h2>
   <ul class="notes-list">
     {% for slug in python_slugs %}
-      {% assign wanted = "/private/" | append: slug | append: "/" %}
-      {% assign p = site.private | where: "permalink", wanted | first %}
+      {% assign wanted = "/notes/" | append: slug | append: "/" %}
+      {% assign p = site.notes | where: "permalink", wanted | first %}
       {% if p %}
     <li><a href="{{ p.url | prepend: site.baseurl }}">{{ p.title | remove: "Python: " }}</a></li>
       {% endif %}
@@ -33,7 +37,7 @@ permalink: /notes/
   </ul>
 </div>
 
-{% assign refreshers = site.private | where_exp: "p", "p.tags contains 'refresher'" | sort: "title" %}
+{% assign refreshers = site.notes | where_exp: "p", "p.tags contains 'refresher'" | sort: "title" %}
 {% if refreshers.size > 0 %}
 <div class="notes-section">
   <h2>Refreshers</h2>
@@ -48,7 +52,7 @@ permalink: /notes/
 </div>
 {% endif %}
 
-{% assign all_posts = site.private | sort: "title" %}
+{% assign all_posts = site.notes | sort: "title" %}
 {% assign has_other = false %}
 {% for p in all_posts %}{% unless p.tags contains 'python' or p.tags contains 'refresher' %}{% assign has_other = true %}{% endunless %}{% endfor %}
 {% if has_other %}
