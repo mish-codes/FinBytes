@@ -13,7 +13,8 @@ A technical blog on Python internals, quantitative finance and building reliable
 | [Design & Reliability](https://mish-codes.github.io/FinBytes/design/) | Notes on building systems that stay up. |
 | [Math / Finance](https://mish-codes.github.io/FinBytes/math-finance/) | The finance behind the code, such as P&L explain and attribution. |
 | [Quant Lab](https://mish-codes.github.io/FinBytes/quant-lab/) | Write-ups for [QuantLabs](https://quantlabs.streamlit.app/), around 30 Streamlit apps for risk, portfolio and market analytics ([source](https://github.com/mish-codes/QuantLab)). |
-| [Etymology graph](https://mish-codes.github.io/FinBytes/etymology.html) | An interactive word-origin graph, driven by a validated YAML dataset. |
+| [Cheatsheets](https://mish-codes.github.io/FinBytes/cheatsheets/) | Short PDF quick references: Python, pandas, C#, C++, pytest, Git, Redis, design patterns, reliability. |
+| [Etymology graph](https://mish-codes.github.io/FinBytes/quant-lab/etymology/) | An interactive word-origin graph, driven by a validated YAML dataset (etymologies adapted from Wiktionary, CC BY-SA 4.0). |
 
 ## How it's built
 
@@ -31,6 +32,7 @@ docs/
   _quant_lab/   QuantLabs write-ups
   _cpp/         C++ series
   _tabs/        top-level navigation pages
+  _pages/       standalone pages (Cheatsheets)
   _layouts/     custom layouts (tabbed notes, Quant Lab projects)
   _data/        etymology dataset
 scripts/        etymology validator + tests (Ruby)
@@ -54,3 +56,5 @@ ruby scripts/test_validate_etymology.rb
 ## Licence
 
 [CC0 1.0 Universal](LICENSE): public domain.
+
+One exception: the etymology data in `docs/_data/etymology.yml` is adapted from [Wiktionary](https://en.wiktionary.org/) and stays under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

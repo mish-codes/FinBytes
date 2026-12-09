@@ -1,3 +1,7 @@
 # GitHub language stats: count the site in docs/ (Linguist skips docs/ by default),
 # so the repo is not labelled by its small Ruby validator alone.
 docs/** -linguist-documentation
+
+# Binary assets: never convert line endings
+*.pdf binary
+*.mp4 binary

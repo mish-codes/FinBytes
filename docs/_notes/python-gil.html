@@ -427,10 +427,10 @@ score.cache_info()      # CacheInfo(hits=8, misses=8, maxsize=256, currsize=8)</
 
   <h3>How it all links — one causal chain</h3>
   <figure style="margin:16px 0;">
-    <img src="{{ '/assets/images/python-gil-infographic.gif' | relative_url }}"
-         alt="Animated walkthrough: threads vs I/O, multiprocessing, asyncio, caching, and the decision card"
-         loading="lazy"
-         style="width:100%;height:auto;border-radius:10px;border:1px solid #252b34;display:block;">
+    <video src="{{ '/assets/images/python-gil-infographic.mp4' | relative_url }}"
+           autoplay loop muted playsinline preload="metadata" width="960" height="560"
+           aria-label="Animated walkthrough: threads vs I/O, multiprocessing, asyncio, caching, and the decision card"
+           style="width:100%;height:auto;border-radius:10px;border:1px solid #252b34;display:block;"></video>
     <figcaption style="text-align:center;color:#6b7280;font-size:0.82rem;margin-top:8px;">
       The same chain as an animation: threads vs I/O, multiprocessing, asyncio, caching, and the decision card.
     </figcaption>
@@ -527,7 +527,7 @@ IO  threads:    0.20 s   # 4x — knife freed during waits
 IO  asyncio:    0.20 s   # 4x — one cook, never idle
 fib(35) cached: 0.00 s   # instant — never recomputed</code></pre>
 
-  <h3>Nice-to-know extras (bonus points in interviews)</h3>
+  <h3>Nice-to-know extras</h3>
   <ul>
     <li><strong>concurrent.futures</strong> — one tidy interface for both: <code>ThreadPoolExecutor</code> (I/O) and <code>ProcessPoolExecutor</code> (CPU). Swap one word to switch strategies.</li>
     <li><strong>Mixing async + blocking code:</strong> never call a slow blocking function straight inside a coroutine (it freezes the whole loop). Use <code>loop.run_in_executor()</code> to shove it onto a thread.</li>
@@ -536,11 +536,11 @@ fib(35) cached: 0.00 s   # instant — never recomputed</code></pre>
     <li><strong>Only CPython has it:</strong> the GIL is an <em>implementation</em> detail. Jython and IronPython never had one.</li>
   </ul>
 
-  <h3>Say-it-out-loud interview lines</h3>
+  <h3>Common questions, short answers</h3>
   <p><strong>What's the GIL?</strong> — "A lock in CPython that lets only one thread run Python code at a time. It exists because reference counting isn't thread-safe, and one lock is simpler than locking every object."</p>
   <p><strong>Why does it matter?</strong> — "Threads don't give real parallelism for CPU work — they take turns. For CPU work I use multiprocessing; for I/O, threads or asyncio, because the GIL is released while waiting."</p>
   <p><strong>asyncio vs threads?</strong> — "asyncio is single-threaded cooperative concurrency — best for thousands of I/O tasks. Threads are simpler for a handful."</p>
   <p><strong>And caching?</strong> — "Different problem — not doing the same work twice. <code>lru_cache</code> memoizes pure functions; LRU evicts the least-recently-used entry when full."</p>
-  <div class="cpp-note"><strong>Interview move:</strong> give the short version, stop, and let them pull more out of you.</div>
+  <div class="cpp-note"><strong>Tip:</strong> the short version is usually enough; the earlier tabs have the detail when you need it.</div>
 
 </div>

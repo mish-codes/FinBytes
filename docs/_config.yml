@@ -7,7 +7,7 @@ timezone: Europe/London
 title: FinBytes
 tagline: "Quantitative Finance & Software Engineering"
 description: >-
-  Just a documentary learning blog.
+  A technical blog on Python internals, quantitative finance and building reliable systems.
 url: "https://mish-codes.github.io"
 baseurl: "/FinBytes"
 

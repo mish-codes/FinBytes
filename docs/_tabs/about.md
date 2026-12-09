@@ -17,7 +17,10 @@ permalink: /about/
   <li><a href="{{ '/python/' | relative_url }}"><strong>Python</strong></a> and <a href="{{ '/design/' | relative_url }}"><strong>Design &amp; Reliability</strong></a>: practical references on testing, async, data handling and building systems that stay up.</li>
   <li><a href="{{ '/math-finance/' | relative_url }}"><strong>Math / Finance</strong></a>: the finance behind the code, such as P&amp;L explain and attribution.</li>
   <li><a href="{{ '/quant-lab/' | relative_url }}"><strong>Quant Lab</strong></a>: write-ups of the ideas behind the apps below.</li>
+  <li><a href="{{ '/cheatsheets/' | relative_url }}"><strong>Cheatsheets</strong></a>: short PDF quick references for Python, pandas, C#, C++, pytest, Git, Redis, design patterns and reliability.</li>
 </ul>
+
+<p>Everything here is for learning and illustration. Nothing on this site is investment advice.</p>
 
 <h3>QuantLabs</h3>
 

@@ -1,7 +1,7 @@
 ---
 layout: cpp-post
 title: "Repricing CDS in C++ — Porting the Quant-Lab Model"
-description: "Port the Python CDS pricer to idiomatic C++, benchmark both"
+description: "Port the Python CDS pricer to idiomatic C++ and see where the speed comes from"
 date: 2025-03-12
 tags: [quant, credit, pricing]
 permalink: /cpp/cds-cpp-port/
@@ -9,7 +9,7 @@ permalink: /cpp/cds-cpp-port/
 
 <div id="tab-intro" class="ql-tab-content active">
   <h3>From Python to C++</h3>
-  <p>I already have a CDS pricer in the QuantLab section. This post ports it to C++ line by line, then benchmarks the two. The goal isn't just "C++ is faster" — it's understanding <em>why</em> and <em>where</em> the performance difference comes from.</p>
+  <p>I already have a CDS pricer in the QuantLab section. This post ports it to C++ line by line, then compares the two. The goal isn't just "C++ is faster" — it's understanding <em>why</em> and <em>where</em> the performance difference comes from.</p>
   <h3>The model</h3>
   <p>Constant hazard rate model. Survival probability is <code>exp(-λt)</code>. We compute the protection leg (expected loss given default) and premium leg (expected coupon payments), then solve for the par spread.</p>
   <h3>What changes in C++</h3>
@@ -19,8 +19,8 @@ permalink: /cpp/cds-cpp-port/
     <li>Explicit types — doubles everywhere, no dynamic dispatch</li>
     <li>Vectorisation — the compiler can auto-vectorise tight loops</li>
   </ul>
-  <h3>Benchmark result</h3>
-  <p>Pricing 1 million CDS: Python ~800ms, C++ ~12ms. About 65x faster — mostly from eliminating Python object overhead and enabling SIMD vectorisation.</p>
+  <h3>Expected speed-up (illustrative)</h3>
+  <p>Illustrative figures, not a measured benchmark: pricing 1 million CDS might take around 800ms in Python and around 12ms in optimised C++, roughly 65x. The gain comes mostly from eliminating Python object overhead and enabling SIMD vectorisation. Your numbers will depend on hardware, compiler flags and how vectorised the Python version is.</p>
 </div>
 
 <div id="tab-python" class="ql-tab-content" style="display:none">
@@ -142,5 +142,5 @@ int main() {
               &lt;&lt; "Par spread: " &lt;&lt; r.par_spread * 10000 &lt;&lt; " bps\n";
     return 0;
 }</code></pre>
-  <div class="cpp-note">💡 The inner loop is auto-vectorisable with <code>-O2</code>. Each iteration is independent — no loop-carried dependency — so the compiler can process multiple iterations in parallel using SIMD instructions. This is the primary source of the 65x speedup over Python.</div>
+  <div class="cpp-note">💡 The inner loop is auto-vectorisable with <code>-O2</code>. Each iteration is independent — no loop-carried dependency — so the compiler can process multiple iterations in parallel using SIMD instructions. This is the primary source of the speed-up over Python.</div>
 </div>

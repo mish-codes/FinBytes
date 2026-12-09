@@ -116,7 +116,7 @@ print(f"Continuous:  ${fv_cont:,.2f}")        # $1,197.22</code></pre>
 
 <p>At 5%, a dollar received 10 years from now is worth only 61 cents today. At 10%, it would be worth only 39 cents. Discount factors make the effect of rates and time viscerally concrete.</p>
 
-<p><strong>Connection to the spot curve:</strong> in practice, rates are <em>not</em> the same at every maturity. The spot curve gives a different rate s<sub>t</sub> for each maturity, and the discount factor becomes DF(t) = 1 / (1 + s<sub>t</sub>)<sup>t</sup>. A set of discount factors across all maturities <em>is</em> the spot curve &mdash; just expressed differently. See the <a href="/math-finance/yield-curves-and-rates/">yield curves reference</a> for the full treatment.</p>
+<p><strong>Connection to the spot curve:</strong> in practice, rates are <em>not</em> the same at every maturity. The spot curve gives a different rate s<sub>t</sub> for each maturity, and the discount factor becomes DF(t) = 1 / (1 + s<sub>t</sub>)<sup>t</sup>. A set of discount factors across all maturities <em>is</em> the spot curve &mdash; just expressed differently. See the <a href="{{ '/math-finance/yield-curves-and-rates/' | relative_url }}">yield curves reference</a> for the full treatment.</p>
 
 <hr>
 
@@ -271,9 +271,9 @@ PV = 500 &times; 10.594 = <strong>$5,297</strong></code></pre>
 <p>Every quantitative model in this project is a variation on the theme: <strong>discount a stream of cash flows</strong>. Once you internalise the mechanics above, the more advanced topics become applications rather than new concepts.</p>
 
 <ul>
-  <li><strong>Bond pricing</strong> = DCF of the coupon stream plus face value. A 5% coupon bond paying semi-annual coupons is just a sequence of $2.50 payments plus $100 at maturity, each multiplied by the appropriate discount factor. See the <a href="/math-finance/bond-pricing/">bond pricing reference</a>.</li>
+  <li><strong>Bond pricing</strong> = DCF of the coupon stream plus face value. A 5% coupon bond paying semi-annual coupons is just a sequence of $2.50 payments plus $100 at maturity, each multiplied by the appropriate discount factor. See the <a href="{{ '/math-finance/bond-pricing/' | relative_url }}">bond pricing reference</a>.</li>
 
-  <li><strong>Bootstrapping the spot curve</strong> = solving for the discount factor at each maturity such that observed bond prices are reproduced. You already know DF(t) = 1 / (1 + s<sub>t</sub>)<sup>t</sup>; bootstrapping recovers each s<sub>t</sub> sequentially. See the <a href="/math-finance/yield-curves-and-rates/">yield curves reference</a>.</li>
+  <li><strong>Bootstrapping the spot curve</strong> = solving for the discount factor at each maturity such that observed bond prices are reproduced. You already know DF(t) = 1 / (1 + s<sub>t</sub>)<sup>t</sup>; bootstrapping recovers each s<sub>t</sub> sequentially. See the <a href="{{ '/math-finance/yield-curves-and-rates/' | relative_url }}">yield curves reference</a>.</li>
 
   <li><strong>Z-spread</strong> = the single constant spread z added to every spot rate such that the DCF of a risky bond equals its market price. It generalises NPV to a world with a non-flat discount curve: Market Price = &sum; CF<sub>t</sub> / (1 + s<sub>t</sub> + z)<sup>t</sup>.</li>
 
@@ -281,7 +281,7 @@ PV = 500 &times; 10.594 = <strong>$5,297</strong></code></pre>
 
   <li><strong>NPV of a swap</strong> = the difference in present values of the two legs. The fixed leg is an annuity (Section 7); the floating leg resets to par at each payment date. The swap&rsquo;s NPV is the net of these two DCF calculations.</li>
 
-  <li><strong>Value at Risk (VaR)</strong> = simulating how the DCF changes under many different rate or spread scenarios, then reading off the loss at a given percentile. Monte Carlo VaR generates thousands of yield curve shifts, reprices the portfolio via DCF under each, and ranks the results. See the <a href="/math-finance/portfolio-risk-var/">portfolio risk reference</a>.</li>
+  <li><strong>Value at Risk (VaR)</strong> = simulating how the DCF changes under many different rate or spread scenarios, then reading off the loss at a given percentile. Monte Carlo VaR generates thousands of yield curve shifts, reprices the portfolio via DCF under each, and ranks the results. See the <a href="{{ '/math-finance/portfolio-risk/' | relative_url }}">portfolio risk reference</a>.</li>
 </ul>
 
 <p>The formula PV = CF / (1 + r)<sup>t</sup> is the atom. Everything else is a molecule built from it.</p>

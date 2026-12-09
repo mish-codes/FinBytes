@@ -1,7 +1,7 @@
 ---
 layout: cpp-post
 title: "Monte Carlo in C++ — Parallel Paths with std::thread"
-description: "Option pricing via MC, threading the path simulation, C++ vs Python benchmark"
+description: "Option pricing via MC, threading the path simulation, C++ vs Python"
 date: 2025-03-26
 tags: [quant, concurrency, options]
 permalink: /cpp/monte-carlo-threading/
@@ -14,8 +14,8 @@ permalink: /cpp/monte-carlo-threading/
   <p>Geometric Brownian Motion for the underlying. Simulate N paths, each of M steps. At expiry, compute the payoff. Average the discounted payoffs to get the option price.</p>
   <h3>Threading approach</h3>
   <p>Split paths across T threads. Each thread gets its own random number generator (seeded differently to avoid correlation). Collect results into a shared array — one slot per thread, no mutex needed.</p>
-  <h3>Benchmark</h3>
-  <p>1 million paths, single thread vs 8 threads vs Python. Single-thread C++ is ~40x faster than Python. 8-thread C++ is ~280x faster.</p>
+  <h3>Expected speed-up (illustrative)</h3>
+  <p>Illustrative figures, not a measured benchmark: for 1 million paths, single-threaded C++ might run around 40x faster than Python, and 8 threads around 280x. Use the timing code below to get real numbers on your own machine.</p>
 </div>
 
 <div id="tab-python" class="ql-tab-content" style="display:none">

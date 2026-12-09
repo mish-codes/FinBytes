@@ -11,8 +11,8 @@ tabs:
     label: ELIA12
   - id: tldr
     label: "TL;DR"
-  - id: interview
-    label: Interview
+  - id: recap
+    label: Quick recap
 ---
 
 <div id="tab-concept" class="ql-tab-content">
@@ -380,9 +380,9 @@ if __name__ == "__main__":
 
 </div>
 
-<div id="tab-interview" class="ql-tab-content" style="display:none">
+<div id="tab-recap" class="ql-tab-content" style="display:none">
 
-  <p>Two-minute cram. Skim top to bottom before you walk in.</p>
+  <p>The whole note in two minutes.</p>
 
   <h3>The 30-second story</h3>
   <p>Variables are names bound to heap objects; each object reference-counts itself. Threads share those objects, but refcount updates aren't atomic, so CPython added the <strong>GIL</strong> — one thread runs Python at a time. Consequence: threads don't parallelise CPU work. Use <strong>multiprocessing</strong> for CPU, <strong>asyncio/threads</strong> for I/O (the GIL is released while waiting).</p>
@@ -407,7 +407,7 @@ if __name__ == "__main__":
     <tr><td>Repeated work</td><td><strong>cache it</strong></td><td>skip the work entirely</td></tr>
   </table>
 
-  <h3>Gotchas they probe</h3>
+  <h3>Common pitfalls</h3>
   <ul>
     <li>Threads give <strong>no speedup for CPU-bound</strong> Python — the GIL. (Classic trap.)</li>
     <li>A blocking call inside a coroutine <strong>freezes the whole event loop</strong>.</li>
@@ -417,7 +417,7 @@ if __name__ == "__main__":
     <li>Free-threaded (no-GIL) builds arrived experimentally in <strong>3.13</strong> (PEP 703).</li>
   </ul>
 
-  <h3>Say it out loud</h3>
+  <h3>Common questions, short answers</h3>
   <p><strong>"Why doesn't threading speed up my CPU code?"</strong> &mdash; "The GIL lets only one thread run Python at a time, so CPU-bound threads just take turns. I'd use multiprocessing for real parallelism."</p>
   <p><strong>"asyncio vs threads?"</strong> &mdash; "asyncio is single-threaded cooperative concurrency, best for thousands of I/O tasks; threads are real OS threads, simpler for a handful. Neither parallelises CPU work."</p>
   <p><strong>"Why does the GIL exist at all?"</strong> &mdash; "Reference counting isn't thread-safe; one interpreter-wide lock is cheaper than locking every object."</p>

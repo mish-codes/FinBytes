@@ -2,11 +2,11 @@
 layout: post
 title: "RabbitMQ — Quick Refresher"
 date: 2026-06-14
-tags: [refresher, rabbitmq, messaging, amqp, infra, interview]
+tags: [refresher, rabbitmq, messaging, amqp, infra]
 permalink: /notes/rabbitmq-refresher/
 ---
 
-<p>A fast refresher on RabbitMQ — the model, the durability/reliability knobs, and the things that come up in interviews. RabbitMQ is a <strong>broker</strong> that speaks AMQP 0-9-1: a "smart broker, dumb consumer" design where routing logic lives in the broker.</p>
+<p>A fast refresher on RabbitMQ — the model, the durability/reliability knobs, and the details that commonly trip people up. RabbitMQ is a <strong>broker</strong> that speaks AMQP 0-9-1: a "smart broker, dumb consumer" design where routing logic lives in the broker.</p>
 
 <h2>The core model</h2>
 <p>A producer never publishes straight to a queue. It publishes to an <strong>exchange</strong>, which routes to one or more <strong>queues</strong> via <strong>bindings</strong>, and consumers read from queues:</p>
@@ -68,7 +68,7 @@ ch.start_consuming()</code></pre>
 <h2>RabbitMQ vs Kafka (one-liner)</h2>
 <p>RabbitMQ is a <strong>message broker</strong> — rich per-message routing, acks, and queues; messages are removed once consumed. Kafka is a <strong>distributed log</strong> — consumers track their own offset, messages are retained and replayable, and throughput/streaming scale is the priority. Reach for RabbitMQ for task queues, RPC, and complex routing; Kafka for event streaming and replay.</p>
 
-<h2>Interview pitfalls</h2>
+<h2>Common pitfalls</h2>
 <ul>
   <li>Forgetting that durability needs <em>all three</em> (durable queue + durable exchange + persistent message).</li>
   <li>Using auto-ack and claiming "guaranteed delivery".</li>

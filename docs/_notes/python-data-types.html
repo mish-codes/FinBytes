@@ -180,7 +180,7 @@ print(a, b)   # [1, 2, 3] [1, 2, 3]   — b sees it too</code></pre>
 
 <div id="tab-tldr" class="ql-tab-content" style="display:none">
 
-  <p>Two-minute cram — skim before an interview.</p>
+  <p>The whole note in two minutes.</p>
 
   <h3>The 30-second story</h3>
   <p>A variable is a <strong>name bound to an object</strong>, not a box — assignment shares, it doesn't copy. <strong>Immutable</strong> types (<code>int</code>, <code>str</code>, <code>tuple</code>, <code>frozenset</code>, <code>bytes</code>, <code>bool</code>, <code>None</code>) can't change, so any "change" builds a <em>new</em> object; <strong>mutable</strong> types (<code>list</code>, <code>dict</code>, <code>set</code>, <code>bytearray</code>) are edited in place, so every alias sees the change. Immutable ⇒ hashable ⇒ usable as dict keys / set members, and inherently thread-safe.</p>
@@ -203,7 +203,7 @@ print(a, b)   # [1, 2, 3] [1, 2, 3]   — b sees it too</code></pre>
     <tr><td><code>list</code>, <code>dict</code>, <code>set</code>, <code>bytearray</code></td><td>yes</td><td>no</td></tr>
   </table>
 
-  <h3>Gotchas they probe</h3>
+  <h3>Common pitfalls</h3>
   <ul>
     <li><strong>Mutable default argument</strong> — <code>def f(a=[])</code> shares one list across calls. Use <code>None</code> sentinel.</li>
     <li><strong>Aliasing surprise</strong> — mutating a list seen through another name changes "both".</li>
@@ -212,7 +212,7 @@ print(a, b)   # [1, 2, 3] [1, 2, 3]   — b sees it too</code></pre>
     <li><strong>Dict keys must be immutable/hashable</strong> — a <code>list</code> key raises <code>TypeError: unhashable type</code>.</li>
   </ul>
 
-  <h3>Say it out loud</h3>
+  <h3>Common questions, short answers</h3>
   <p><strong>"Why can't a list be a dict key?"</strong> — "Keys must be hashable with a hash that never changes; a list is mutable, so its hash could change and break the table. Use a tuple."</p>
   <p><strong>"What happens on <code>x += 1</code> for an int vs a list?"</strong> — "For an int (immutable) it builds a new object and rebinds the name; for a list (mutable) <code>+=</code> extends the same object in place, so other names see it."</p>
   <p><strong>"Are tuples always immutable?"</strong> — "The tuple's own structure is fixed, but it can hold mutable objects — those can still change, which is also why such a tuple isn't hashable."</p>
