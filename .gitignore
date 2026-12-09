@@ -9,3 +9,4 @@ docs/superpowers/
 # Claude Code: personal settings and scheduler state stay local
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
+.claude/settings.json
