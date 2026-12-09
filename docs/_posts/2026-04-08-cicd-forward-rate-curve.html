@@ -101,7 +101,7 @@ permalink: "/tech-stack/cicd-forward-rate-curve/"
 
 <pre><code class="language-json">{
   "Effect": "Allow",
-  "Principal": {"Federated": "arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com"},
+  "Principal": {"Federated": "arn:aws:iam::&lt;ACCOUNT_ID&gt;:oidc-provider/token.actions.githubusercontent.com"},
   "Action": "sts:AssumeRoleWithWebIdentity",
   "Condition": {
     "StringEquals": {
@@ -118,7 +118,7 @@ permalink: "/tech-stack/cicd-forward-rate-curve/"
 
 <h3>The workflow</h3>
 
-<pre><code class="language-yaml">name: Deploy forward-rates Lambda
+<pre><code class="language-yaml">{% raw %}name: Deploy forward-rates Lambda
 on:
   push:
     branches: [master]
@@ -157,7 +157,7 @@ jobs:
             --function-name quant-lab-forward-rates \
             --zip-file fileb://deployment.zip \
             --publish
-</code></pre>
+{% endraw %}</code></pre>
 
 <p>The <code>id-token: write</code> permission is the magic &mdash; it's what lets the workflow request an OIDC token. Without it, <code>configure-aws-credentials</code> falls back to looking for keys in env vars and the job fails.</p>
 

@@ -62,7 +62,7 @@ jobs:
 
 <h3>The Deploy Workflow</h3>
 
-<pre><code class="language-yaml">name: Deploy forward-rates Lambda
+<pre><code class="language-yaml">{% raw %}name: Deploy forward-rates Lambda
 
 on:
   push:
@@ -118,7 +118,7 @@ jobs:
             --function-name quant-lab-forward-rates \
             --zip-file fileb://deployment.zip \
             --publish
-</code></pre>
+{% endraw %}</code></pre>
 
 <h2>Key Concepts Explained</h2>
 
@@ -163,11 +163,11 @@ on:
 
 <h3>Secrets</h3>
 
-<pre><code class="language-yaml"># Reference a secret in a step
+<pre><code class="language-yaml">{% raw %}# Reference a secret in a step
 - uses: aws-actions/configure-aws-credentials@v4
   with:
     role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
-</code></pre>
+{% endraw %}</code></pre>
 
 <p>Secrets are configured in the GitHub repository settings (Settings &rarr; Secrets and variables &rarr; Actions). They are masked in logs and not available to forks.</p>
 
@@ -300,14 +300,14 @@ gh pr checks 47
 
 <h3>Matrix Builds (test multiple Python versions)</h3>
 
-<pre><code class="language-yaml">strategy:
+<pre><code class="language-yaml">{% raw %}strategy:
   matrix:
     python-version: ["3.10", "3.11", "3.12"]
 steps:
   - uses: actions/setup-python@v5
     with:
       python-version: ${{ matrix.python-version }}
-</code></pre>
+{% endraw %}</code></pre>
 
 <h3>Upload Artifacts</h3>
 

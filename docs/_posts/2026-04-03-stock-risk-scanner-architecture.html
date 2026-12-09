@@ -161,7 +161,7 @@ graph LR
 <p>The layout reflects how the project evolved:</p>
 <ul>
   <li><strong>exercises/</strong> are sandboxes &mdash; each one teaches a single concept (async, Pydantic, yfinance) and has its own <code>pyproject.toml</code> and tests. They exist to build up to the capstone, and each maps directly to a module in the scanner.</li>
-  <li><strong>projects/</strong> are production-grade services with Dockerfiles, compose files, and database migrations. The scanner lives here. Future projects (options pricer, portfolio optimiser) will add sibling directories.</li>
+  <li><strong>projects/</strong> are deployable services with Dockerfiles, compose files, and database migrations. The scanner lives here. Future projects (options pricer, portfolio optimiser) will add sibling directories.</li>
   <li><strong>dashboard/</strong> sits at the repo root because Streamlit Cloud expects a specific file layout. It is the shared frontend for all projects &mdash; adding a new project means adding a new page, not a new repo.</li>
   <li><strong>docs/superpowers/</strong> captures specs and plans before any code is written. Every exercise and project has a plan file &mdash; useful for understanding why decisions were made.</li>
 </ul>

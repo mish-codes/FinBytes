@@ -207,7 +207,7 @@ terraform apply
 
 <p>Six resources come up in about 20 seconds &mdash; the Lambda takes most of the time (zip upload + cold init), the API Gateway v2 resources are nearly instant. Terraform's output block prints the live endpoint:</p>
 
-<pre><code>api_endpoint = "https://<api-id>.execute-api.us-east-1.amazonaws.com/dev/curves/fit"
+<pre><code>api_endpoint = "https://&lt;api-id&gt;.execute-api.us-east-1.amazonaws.com/dev/curves/fit"
 </code></pre>
 
 <p>Smoke-testing the Svensson model on a 10-point US Treasury-shaped curve:</p>

@@ -346,9 +346,9 @@ permalink: "/math-finance/greeks/"
 <p>The Greeks appear across several QuantLab exercises and blog posts:</p>
 
 <ul>
-  <li><strong>Black-Scholes in the Strategy pattern:</strong> the <a href="/math-finance/design-patterns/">Design Patterns post</a> implements BS pricing as a pluggable strategy. Each strategy can compute Greeks analytically using the formulas above.</li>
-  <li><strong>Monte Carlo pricing (Exercise 13):</strong> the <a href="/exercises/threading-monte-carlo/">Threading post</a> prices options via simulation. Greeks can be computed numerically using finite differences &mdash; bump S by a small amount, reprice, and divide the price change by the bump size.</li>
-  <li><strong>Binomial tree (Exercise 19):</strong> the <a href="/exercises/cloudwatch-oas-zspread/">OAS/Z-spread post</a> builds a binomial tree. The tree naturally produces delta and gamma from the first two time steps, and theta from comparing prices at different nodes.</li>
+  <li><strong>Black-Scholes in the Strategy pattern:</strong> the <a href="{{ '/cpp/strategy-pattern/' | relative_url }}">Strategy pattern post</a> implements BS pricing as a pluggable strategy. Each strategy can compute Greeks analytically using the formulas above.</li>
+  <li><strong>Monte Carlo pricing:</strong> the <a href="{{ '/cpp/monte-carlo-threading/' | relative_url }}">Monte Carlo threading post</a> prices options via simulation. Greeks can be computed numerically using finite differences &mdash; bump S by a small amount, reprice, and divide the price change by the bump size.</li>
+  <li><strong>Binomial tree (Exercise 19):</strong> the <a href="{{ '/tech-stack/cloudwatch-oas-zspreads/' | relative_url }}">OAS/Z-spread post</a> builds a binomial tree. The tree naturally produces delta and gamma from the first two time steps, and theta from comparing prices at different nodes.</li>
 </ul>
 
 <p>The closed-form Greeks in this post are the benchmark. When you compute Greeks numerically (via Monte Carlo bumps or tree finite differences), you can validate against these exact values to confirm your implementation is correct.</p>

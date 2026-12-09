@@ -283,4 +283,4 @@ spread_bps = (dgs10 - dgs2) * 100
 print(spread_bps.tail(10))
 print(f"\nCurrent 2s10s spread: {spread_bps.iloc[-1]:.0f} bps")</code></pre>
 
-<p>In QuantLab, Exercise 09 (FRED data ingestion) already pulls Treasury yields from FRED into a local database. You can compute any spread &mdash; 2s10s, 3M/10Y, or the near-term forward spread &mdash; from that stored data and track it over time. The <a href="/math-finance/yield-curves-and-rates/">Yield Curves &amp; Rates post</a> covers how to go from those raw yields to bootstrapped spot rates and fitted curves.</p>
+<p>In QuantLab, Exercise 09 (FRED data ingestion) already pulls Treasury yields from FRED into a local database. You can compute any spread &mdash; 2s10s, 3M/10Y, or the near-term forward spread &mdash; from that stored data and track it over time. The <a href="{{ '/math-finance/yield-curves-and-rates/' | relative_url }}">Yield Curves &amp; Rates post</a> covers how to go from those raw yields to bootstrapped spot rates and fitted curves.</p>

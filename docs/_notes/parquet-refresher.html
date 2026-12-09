@@ -2,11 +2,11 @@
 layout: post
 title: "Parquet — Quick Refresher"
 date: 2026-06-14
-tags: [refresher, parquet, data, columnar, arrow, analytics, interview]
+tags: [refresher, parquet, data, columnar, arrow, analytics]
 permalink: /notes/parquet-refresher/
 ---
 
-<p>A fast refresher on Apache Parquet — what it is, why it's fast, and the bits that come up in interviews. Parquet is an open, <strong>columnar</strong>, binary on-disk format for analytical data: store columns together, not rows, so analytical queries read only what they need and compress hard.</p>
+<p>A fast refresher on Apache Parquet — what it is, why it's fast, and the details that commonly trip people up. Parquet is an open, <strong>columnar</strong>, binary on-disk format for analytical data: store columns together, not rows, so analytical queries read only what they need and compress hard.</p>
 
 <h2>Why columnar</h2>
 <ul>
@@ -80,7 +80,7 @@ print(md.row_group(0).column(0).statistics)   # min/max/nulls</code></pre>
   <li><strong>vs Arrow</strong> — Arrow is the <em>in-memory</em> columnar format; Parquet is the <em>on-disk</em> one. They're designed to convert cheaply.</li>
 </ul>
 
-<h2>Interview pitfalls</h2>
+<h2>Common pitfalls</h2>
 <ul>
   <li>Thinking compression alone makes it fast — the bigger win is reading <em>fewer columns and fewer row groups</em>.</li>
   <li>Forgetting that <strong>sort order</strong> drives how well min/max stats prune row groups.</li>

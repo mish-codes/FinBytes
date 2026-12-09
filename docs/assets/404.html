@@ -1,0 +1,27 @@
+---
+# Lives at assets/404.html so it overrides Chirpy's own assets/404.html
+# (both use permalink /404.html; a top-level docs/404.html loses that conflict).
+layout: page
+title: "404: Page not found"
+permalink: /404.html
+sitemap: false
+---
+
+<script>
+  // Notes moved from /private/<name>/ to /notes/<name>/ (Dec 2026), and the
+  // old /private/ cheatsheet list is now the public /cheatsheets/ page.
+  // Send old links (search results, bookmarks) to the new address.
+  (function () {
+    var m = location.pathname.match(/^(.*)\/private\/([^\/]+)\/?$/);
+    if (m) {
+      location.replace(m[1] + "/notes/" + m[2] + "/" + location.search + location.hash);
+      return;
+    }
+    var bare = location.pathname.match(/^(.*)\/private(\.html)?\/?$/);
+    if (bare) location.replace(bare[1] + "/cheatsheets/" + location.search + location.hash);
+  })();
+</script>
+
+{% include lang.html %}
+
+<p class="lead">{{ site.data.locales[lang].not_found.statement }}</p>

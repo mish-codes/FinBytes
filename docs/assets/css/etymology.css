@@ -13,6 +13,12 @@
   margin-bottom: 20px;
 }
 
+.etym-credit {
+  color: var(--text-muted-color, #888);
+  font-size: 0.8rem;
+  margin-top: 16px;
+}
+
 .etym-controls {
   display: flex;
   gap: 8px;
