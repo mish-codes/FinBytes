@@ -4,7 +4,7 @@ title: "CCR/XVA: Counterparty Credit Risk and the Regulatory Framework"
 date: 2026-04-21
 tags: [finance, ccr, xva, cva, dva, fva, pva, mva, kva, isda, csa, netting, mpor, ee, ene, pfe, epe, eepe, imm, sa-ccr, frtb, egim, basel, regulation, derivatives, wrong-way-risk, wwrr, lgd, ead, irb, cet1, ecb, pra, fca, bcbs, bis, eba, esma, fsb, ssm, emir, umr, crd, crr, ifrs, aana, occ, fed, fdic]
 math: true
-permalink: /private/ccr-xva-regulatory-walkthrough/
+permalink: /notes/ccr-xva-regulatory-walkthrough/
 ---
 
 A self-contained walkthrough of how a large bank manages counterparty credit risk on a single derivative, from the moment the trade is priced to the moment it matures five years later. Every term — ISDA, CSA, MPOR, EE, PFE, EEPE, CVA, DVA, FVA, SA-CCR, IMM, FRTB-CVA, EGIM, PVA, wrong-way risk — appears inside one continuous story.

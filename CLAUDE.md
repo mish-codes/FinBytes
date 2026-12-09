@@ -39,7 +39,7 @@ Four custom collections beyond `_posts`:
 | `tabs` | `_tabs/` | theme default (sort_by: order) |
 | `cpp` | `_cpp/` | `/cpp/:name/` — defaults to `layout: cpp-post` |
 | `quant_lab` | `_quant_lab/` | `/quant-lab/:name/` |
-| `private` | `_private/` | `/private/:name/` |
+| `notes` | `_notes/` | `/notes/:name/` (Deep Dives; public, linked from the nav. Was `_private/` until Dec 2026; `404.html` redirects old `/private/<name>/` links) |
 
 `_posts/` defaults to `layout: post`, `comments: true`, `toc: true`.
 
@@ -50,7 +50,7 @@ Four custom collections beyond `_posts`:
 - `embed.html` — minimal chrome for embeddable pages (etymology graph etc.)
 
 ### Tabs / index pages
-Top-nav index pages live in `_tabs/` (`python.md`, `cpp.md`, `quant-lab.md`, `math-finance.md`, `comparisons.md`, `demo.md`, `design.md`, `github.md`, `misc.md`, `about.md`). `_pages/` holds standalone legal pages.
+Top-nav index pages live in `_tabs/` (`python.md`, `deep-dives.html` (index of `_notes/`, at `/notes/`), `cpp.md`, `quant-lab.md`, `math-finance.md`, `comparisons.md`, `demo.md`, `design.md`, `github.md`, `misc.md`, `about.md`). `_pages/` holds standalone legal pages. Personal study plans don't belong in this public repo (the old ones are archived outside it).
 
 ### Liquid date gotcha
 When filtering/comparing post dates in Liquid, always normalize first:

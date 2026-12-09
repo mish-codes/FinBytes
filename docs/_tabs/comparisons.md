@@ -2,7 +2,7 @@
 layout: page
 title: Comparisons
 icon: fas fa-exchange-alt
-order: 4
+order: 5
 permalink: /comparisons/
 ---
 

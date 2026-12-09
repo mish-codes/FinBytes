@@ -31,9 +31,9 @@ collections:
   tabs:
     output: true
     sort_by: order
-  private:
+  notes:
     output: true
-    permalink: /private/:name/
+    permalink: /notes/:name/
   quant_lab:
     output: true
     permalink: /quant-lab/:name/

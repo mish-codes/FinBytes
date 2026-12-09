@@ -6,3 +6,6 @@ __pycache__/
 
 # Superpowers plans/specs — keep locally, not in repo
 docs/superpowers/
+# Claude Code: personal settings and scheduler state stay local
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
